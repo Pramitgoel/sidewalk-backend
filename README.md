@@ -35,7 +35,7 @@ DELETE  /users/:id
 GET     /users/profiles
 ```
 
-The `/users/profiles` route requires a logged-in Supabase user.
+The public `/users/profiles` route powers Explore. Profile creation, editing, and deletion require a logged-in Supabase user.
 
 ## How to run the API locally
 
@@ -61,6 +61,7 @@ DATABASE_URL=your-postgresql-connection-string
 DATABASE_SSL=false
 SUPABASE_URL=your-supabase-project-url
 SUPABASE_SERVICE_ROLE_KEY=your-supabase-secret-key
+FRONTEND_URL=http://localhost:5173
 ```
 
 For a hosted database, `DATABASE_SSL` may need to be set to `true`. The secret key should only be used in the backend. It should not be added to the React frontend or committed to GitHub.
@@ -109,7 +110,7 @@ One challenge was getting the local PostgreSQL database and the Supabase project
 
 Another issue was making sure that the Supabase login token was included when the frontend requested the protected profiles route. I tested this by logging in through the frontend and checking that the profiles appeared after login.
 
-## Assignments 5–7
+## Assignment structure
 
 The work for Assignments 5–7 is kept in this repository and in the connected React frontend repository.
 
@@ -117,4 +118,4 @@ Assignment 5 added the basic PostgreSQL and Express API.
 
 Assignment 6 added Supabase, the `user_profiles` table, the joined profiles route, and authentication.
 
-Assignment 7 was used to check the final API and frontend integration and to keep the completed work together in the main branches.
+The implementation is organized into `src/config`, `src/controllers`, `src/middleware`, `src/routers`, and `src/index.js` for the final assignment requirements.

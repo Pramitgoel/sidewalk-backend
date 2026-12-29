@@ -12,6 +12,12 @@ CREATE TABLE IF NOT EXISTS users (
   interests TEXT[] NOT NULL DEFAULT '{}',
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+CREATE TABLE IF NOT EXISTS saved_profiles (
+  owner_auth_user_id UUID NOT NULL,
+  saved_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  PRIMARY KEY (owner_auth_user_id, saved_user_id)
+);
 ALTER TABLE users ADD COLUMN IF NOT EXISTS availability TEXT;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS auth_user_id UUID UNIQUE;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS interests TEXT[] NOT NULL DEFAULT '{}';
