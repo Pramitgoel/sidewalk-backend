@@ -119,3 +119,17 @@ Assignment 5 added the basic PostgreSQL and Express API.
 Assignment 6 added Supabase, the `user_profiles` table, the joined profiles route, and authentication.
 
 The implementation is organized into `src/config`, `src/controllers`, `src/middleware`, `src/routers`, and `src/index.js` for the final assignment requirements.
+
+## Deployment
+
+The deployed backend is hosted on Render:
+
+```text
+https://sidewalk-backend.onrender.com
+```
+
+The deployed service uses its production environment variables on Render, including the Supabase URL, service-role key, database configuration, and allowed Firebase frontend origin. The frontend is deployed separately at:
+
+```text
+https://sidewalk-northwestern.web.app
+```
